@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Enrollment</title>
+<style>
+    /* Reset & Base Styles */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        color: white;
+        overflow-x: hidden;
+    }
+
+    /* Navigation Bar */
+    .navbar {
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(10px);
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        padding: 12px 0;
+        z-index: 1000;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .navbar a {
+        color: white;
+        text-decoration: none;
+        padding: 10px 20px;
+        margin: 0 5px;
+        font-weight: bold;
+        position: relative;
+        transition: all 0.3s ease;
+    }
+    .navbar a::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0%;
+        height: 2px;
+        background: #ff9800;
+        transition: width 0.3s ease;
+    }
+    .navbar a:hover::after {
+        width: 100%;
+    }
+    .navbar a:hover {
+        transform: scale(1.05);
+    }
+
+    /* Section Styling */
+    section {
+        min-height: 100vh;
+        padding: 100px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        text-align: center;
+    }
+    section::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: linear-gradient(to bottom right, rgba(0,0,0,0.7), rgba(0,0,0,0.4));
+        z-index: 0;
+    }
+    section > * {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+    }
+    h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+    }
+    p {
+        font-size: 1.2rem;
+        line-height: 1.6;
+    }
+
+    /* Background Images */
+    #home { background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f'); }
+    #login { background-image: url('https://images.unsplash.com/photo-1581090700227-4c4d7e6a5a12'); }
+    #courses { background-image: url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d'); }
+    #about { background-image: url('https://images.unsplash.com/photo-1522075469751-3a6694fb2f61'); }
+    #contact { background-image: url('https://images.unsplash.com/photo-1522204523234-8721b9d1c8b4'); }
+
+    /* Login Form - Glassmorphism */
+    .login-form {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        padding: 25px;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+        max-width: 320px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .login-form input {
+        padding: 12px;
+        border: none;
+        border-radius: 5px;
+    }
+    .login-form button {
+        padding: 12px;
+        background: #ff9800;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s;
+    }
+    .login-form button:hover {
+        background: #e68a00;
+    }
+
+    /* Courses Grid */
+    .course-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 30px;
+        width: 100%;
+    }
+    .course-card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(8px);
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        transition: transform 0.3s ease;
+    }
+    .course-card:hover {
+        transform: translateY(-5px) scale(1.02);
+    }
+    .course-card button {
+        background: #ff9800;
+        padding: 10px 15px;
+        border: none;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .course-card button:hover {
+        background: #e68a00;
+    }
+
+    /* Contact Form */
+    .contact-form {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(8px);
+        padding: 20px;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        max-width: 400px;
+    }
+    .contact-form input, .contact-form textarea {
+        padding: 12px;
+        border-radius: 5px;
+        border: none;
+    }
+    .contact-form button {
+        background: #ff9800;
+        padding: 12px;
+        border: none;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .contact-form button:hover {
+        background: #e68a00;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        h1 { font-size: 2.2rem; }
+        p { font-size: 1rem; }
+    }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <a href="#home">Home</a>
+    <a href="#login">Login</a>
+    <a href="#courses">Courses</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+</div>
+
+<!-- Sections -->
+<section id="home">
+    <h1>Welcome to Course Enrollment</h1>
+    <p>Boost your skills with our expertly designed courses. Learn at your own pace, from anywhere in the world.</p>
+</section>
+
+<section id="login">
+    <h1>Login</h1>
+    <form class="login-form">
+        <input type="text" placeholder="Username" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+    </form>
+</section>
+
+<section id="courses">
+    <h1>Available Courses</h1>
+    <div class="course-list">
+        <div class="course-card">
+            <h3>Web Development</h3>
+            <p>Learn HTML, CSS, JavaScript, and modern frameworks.</p>
+            <button>Register Now</button>
+        </div>
+        <div class="course-card">
+            <h3>Data Science</h3>
+            <p>Master Python, Machine Learning, and data visualization.</p>
+            <button>Register Now</button>
+        </div>
+        <div class="course-card">
+            <h3>Cloud Computing</h3>
+            <p>Explore AWS, Azure, and cloud solutions.</p>
+            <button>Register Now</button>
+        </div>
+        <div class="course-card">
+            <h3>Cyber Security</h3>
+            <p>Protect systems and networks from threats.</p>
+            <button>Register Now</button>
+        </div>
+    </div>
+</section>
+
+<section id="about">
+    <h1>About Us</h1>
+    <p>We are committed to making quality education accessible and engaging. Our courses are designed by industry experts to help you succeed.</p>
+</section>
+
+<section id="contact">
+    <h1>Contact Us</h1>
+    <p>Email: support@courses.com</p>
+    <p>Phone: +91 98765 43210</p>
+    <form class="contact-form">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="4" placeholder="Your Message"></textarea>
+        <button type="submit">Send</button>
+    </form>
+</section>
+
+</body>
+</html>
